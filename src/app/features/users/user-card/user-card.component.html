@@ -1,0 +1,21 @@
+<div class="card" [attr.data-status]="user.status">
+  <div class="card-body">
+    <div class="top">
+      <div class="meta">
+        <span class="name">{{ user.name }}</span>
+        <span class="status" [class.active]="user.status === 'Active'">{{ user.status }} </span>
+      </div>
+      <hr>
+      <div class="avatar">{{ (user.name || '').charAt(0) }}</div>
+
+    </div>
+
+    <div class="details">
+      <div class="row"><span class="value">{{ user.phone }}</span></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" (click)="viewProfile.emit(user)">View Profile</button>
+    </div>
+  </div>
+</div>

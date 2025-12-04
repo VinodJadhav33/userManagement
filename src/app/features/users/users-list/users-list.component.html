@@ -1,0 +1,40 @@
+<div class="users-page">
+  <header class="users-header">
+    <h1>Users</h1>
+
+    <div class="controls">
+      <div class="tabs">
+        <button (click)="setStatus('All')" [class.active]="(status$ | async) === 'All'">All</button>
+        <button (click)="setStatus('Active')" [class.active]="(status$ | async) === 'Active'">Active</button>
+        <button (click)="setStatus('In-Active')" [class.active]="(status$ | async) === 'In-Active'">In-Active</button>
+      </div>
+
+      <div class="search">
+        <input type="text" placeholder="Search by name or username" (input)="onSearchChange($any($event.target).value)" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div *ngIf="loading" class="loading">Loading users...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <div class="grid" *ngIf="!(loading || error)">
+      <ng-container *ngIf="filteredUsers$ | async as users">
+        <app-user-card
+          *ngFor="let dt of users"
+          [user]="dt"
+          (viewProfile)="openModal($event)">
+        </app-user-card>
+        <div *ngIf="users.length === 0" class="empty">No users found</div>
+      </ng-container>
+    </div>
+  </main>
+
+  <!-- modal -->
+  <app-user-detail
+    *ngIf="showModal && selectedUser"
+    [user]="selectedUser"
+    (close)="closeModal()">
+  </app-user-detail>
+</div>

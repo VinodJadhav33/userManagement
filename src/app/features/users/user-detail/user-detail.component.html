@@ -1,0 +1,25 @@
+<div class="overlay" (click)="onClose()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <header>
+      <h2>{{ user.name }}</h2>
+      <button class="close" (click)="onClose()">✕</button>
+    </header>
+    <section class="content">
+      <div class="left">
+        <div class="avatar-big">{{ user.name.charAt(0) }}</div>
+        <div class="status" [class.active]="user.status === 'Active'">{{ user.status }}</div>
+      </div>
+      <div class="right">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Website:</strong> {{ user.website }}</p>
+        <p><strong>Company:</strong> {{ user.company?.name }}</p>
+        <p><strong>City:</strong> {{ user.address?.city }}</p>
+      </div>
+    </section>
+    <footer>
+      <button (click)="onClose()">Close</button>
+    </footer>
+  </div>
+</div>
